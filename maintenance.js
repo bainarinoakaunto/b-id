@@ -22,31 +22,32 @@
   function showMaintenance() {
     if (maintenanceOverlay || !document.body) return;
 
-    maintenanceOverlay = document.createElement('div');
+    maintenanceOverlay = document.createElement('main');
     maintenanceOverlay.id = 'bainari-maintenance-screen';
     maintenanceOverlay.setAttribute('role', 'alert');
     maintenanceOverlay.setAttribute('aria-live', 'assertive');
 
     Object.assign(maintenanceOverlay.style, {
-      position: 'fixed',
-      inset: '0',
-      zIndex: '2147483647',
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'flex-start',
       width: '100%',
-      minHeight: '100%',
+      minHeight: '100vh',
+      margin: '0',
+      padding: 'clamp(48px, 12vh, 120px) 20px 40px',
       overflow: 'auto',
       background: '#f8f8f8',
       color: '#333333',
       textAlign: 'center',
       boxSizing: 'border-box',
-      padding: '1px 20px',
       fontFamily: 'Arial, "Noto Sans JP", sans-serif'
     });
 
     var content = document.createElement('div');
     Object.assign(content.style, {
-      maxWidth: '700px',
-      margin: '0 auto',
-      paddingTop: 'clamp(70px, 18vh, 180px)'
+      width: 'min(700px, 100%)',
+      margin: '0 auto'
     });
 
     var heading = document.createElement('h2');
@@ -73,16 +74,17 @@
 
     content.append(heading, message);
     maintenanceOverlay.appendChild(content);
-    document.body.appendChild(maintenanceOverlay);
+
+    // 画面への重ね表示は行わず、元ページ全体を置き換えます。
+    document.body.replaceChildren(maintenanceOverlay);
     document.title = 'メンテナンス中';
   }
 
   function hideMaintenance() {
     if (maintenanceOverlay) {
-      maintenanceOverlay.remove();
-      maintenanceOverlay = null;
+      // 置き換えた元ページを確実に戻すため再読み込みします。
+      location.reload();
     }
-    document.title = ORIGINAL_TITLE;
   }
 
   async function getStatusData() {
