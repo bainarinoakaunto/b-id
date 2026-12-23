@@ -21,4 +21,6 @@ if(step===0){say('認証コードを確認しています…');api({action:'requ
 else{say('ログインしています…');api({action:'verify_login_code',email:email.value.trim(),code:code.value.trim(),redirect:redirect}).then(function(r){if(r.ok){say('ログインしました。移動します。');location.replace(r.redirect+'#bid_token='+r.token)}else say(r.error==='not_registered'?'アカウントが見つかりません。新規登録してください。':r.error==='invalid_redirect'?'このサービスはB! IDに登録されていないか、現在無効です。運営側の設定を確認してください。':'認証コードが違うか、有効期限が切れています。',true)}).catch(()=>say('通信に失敗しました。',true)).finally(()=>btn.disabled=false)}
 });
 </script><script src="https://bainarinoakaunto.github.io/iroiro-group-Project/access-log.js" defer></script>
+
+<script src="https://bainarinoakaunto.github.io/b-id/maintenance.js" data-service-key="ID"></script>
 </body></html>
